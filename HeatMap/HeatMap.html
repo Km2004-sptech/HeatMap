@@ -1,0 +1,299 @@
+<html>
+  <head>
+    <body>  
+    <title>Mapa de Calor - Controladores</title>
+    <script src="https://cdn.anychart.com/releases/8.11.0/js/anychart-core.min.js"></script>
+    <script src="https://cdn.anychart.com/releases/8.11.0/js/anychart-heatmap.min.js"></script> 
+    <style type="text/css">      
+      html, body, #container { 
+        width: 100%; margin: 0; padding: 0; 
+      } 
+    </style>
+    </body>
+  </head>
+  
+    <div id="container"></div>
+    <script>
+      anychart.onDocumentReady(function () {
+       
+        var chart = anychart.heatMap(getData());
+    
+        var colorScale = anychart.scales.ordinalColor();
+        colorScale.ranges([
+          { less: 800, color: "#B0D8A4" },
+          { from: 800, to: 1300, color: "#FEE191" },
+          { greater: 1300, color: "#CC333F" }
+        ]);
+
+     
+            var criticidade = "";
+            if (colorScale.ranges = 1){
+                criticidade = "Nenhum";
+            }else if(colorScale.ranges = 2){
+                criticidade = "Médio";
+            }else{
+                criticidade = "Critico"
+            }
+          
+        
+        chart.colorScale(colorScale);
+      
+        chart
+          .hovered()
+          .fill(function () {
+            return anychart.color.darken(this.sourceColor, 0.25);
+          });
+      
+        chart.labels(false);
+     
+     
+        chart.xAxis().stroke(null);
+        chart.yAxis().stroke(null);
+        chart.yAxis().labels().padding([0, 10, 0, 0])>= 800 && heat <= 1300;
+        chart.xAxis().labels().padding([0, 0, 10, 0]);
+        // set the tooltip
+        chart.tooltip().title().useHtml(true);
+        chart
+          .tooltip()
+          .useHtml(true)
+          .titleFormat(function () {
+            return "Alerta - " + this.heat;
+          })
+          .format(function () {
+            return (
+              '<span style="color: #CECECE">Hora: </span>' +
+              this.x +
+              "<br/>" +
+              '<span style="color: #CECECE">Controlador: </span>' +
+              this.y
+            );
+          });
+        chart
+          .title()
+          .enabled(true)
+          .text("Nível de Estabilidade dos Controladores")
+          .padding([0, 0, 20, 0]);
+     
+        chart.container("container");
+
+        chart.draw();
+      });
+    
+      function getData() {
+
+        return [
+          {
+            x: "10:00",
+            y: "Controlador 0001",
+            heat: 700
+          },
+          {
+            x: "10:00",
+            y: "Controlador 0002",
+            heat: 713
+          },
+          {
+            x: "10:00",
+            y: "Controlador 0003",
+            heat: 657
+          },
+          {
+            x: "10:00",
+            y: "Controlador 0004",
+            heat: 957
+          },
+          {
+            x: "10:00",
+            y: "Controlador 0005",
+            heat: 1137
+          },
+          {
+            x: "10:00",
+            y: "Controlador 0006",
+            heat: 956
+          },
+          {
+            x: "11:00",
+            y: "Controlador 0001",
+            heat: 482
+          },
+          {
+            x: "11:00",
+            y: "Controlador 0002",
+            heat: 641
+          },
+          {
+            x: "11:00",
+            y: "Controlador 0003",
+            heat: 631
+          },
+          {
+            x: "11:00",
+            y: "Controlador 0004",
+            heat: 905
+          },
+          {
+            x: "11:00",
+            y: "Controlador 0005",
+            heat: 1137
+          },
+          {
+            x: "11:00",
+            y: "Controlador 0006",
+            heat: 986
+          },
+          {
+            x: "12:00",
+            y: "Controlador 0001",
+            heat: 465
+          },
+          {
+            x: "12:00",
+            y: "Controlador 0002",
+            heat: 616
+          },
+          {
+            x: "12:00",
+            y: "Controlador 0003",
+            heat: 627
+          },
+          {
+            x: "12:00",
+            y: "Controlador 0004",
+            heat: 914
+          },
+          {
+            x: "12:00",
+            y: "Controlador 0005",
+            heat: 1159
+          },
+          {
+            x: "12:00",
+            y: "Controlador 0006",
+            heat: 1066
+          },
+          {
+            x: "13:00",
+            y: "Controlador 0001",
+            heat: 584
+          },
+          {
+            x: "13:00",
+            y: "Controlador 0002",
+            heat: 718
+          },
+          {
+            x: "13:00",
+            y: "Controlador 0003",
+            heat: 660
+          },
+          {
+            x: "13:00",
+            y: "Controlador 0004",
+            heat: 966
+          },
+          {
+            x: "13:00",
+            y: "Controlador 0005",
+            heat: 1161
+          },
+          {
+            x: "13:00",
+            y: "Controlador 0006",
+            heat: 1186
+          },
+          {
+            x: "14:00",
+            y: "Controlador 0001",
+            heat: 715
+          },
+          {
+            x: "14:00",
+            y: "Controlador 0002",
+            heat: 747
+          },
+          {
+            x: "14:00",
+            y: "Controlador 0003",
+            heat: 738
+          },
+          {
+            x: "14:00",
+            y: "Controlador 0004",
+            heat: 1056
+          },
+          {
+            x: "14:00",
+            y: "Controlador 0005",
+            heat: 1426
+          },
+          {
+            x: "14:00",
+            y: "Controlador 0006",
+            heat: 1631
+          },
+          {
+            x: "15:00",
+            y: "Controlador 0001",
+            heat: 1383
+          },
+          {
+            x: "15:00",
+            y: "Controlador 0002",
+            heat: 641
+          },
+          {
+            x: "15:00",
+            y: "Controlador 0003",
+            heat: 635
+          },
+          {
+            x: "15:00",
+            y: "Controlador 0004",
+            heat: 1034
+          },
+          {
+            x: "15:00",
+            y: "Controlador 0005",
+            heat: 1400
+          },
+          {
+            x: "15:00",
+            y: "Controlador 0006",
+            heat: 1593
+          },
+          {
+            x: "16:00",
+            y: "Controlador 0001",
+            heat: 1486
+          },
+          {
+            x: "16:00",
+            y: "Controlador 0002",
+            heat: 695
+          },
+          {
+            x: "16:00",
+            y: "Controlador 0003",
+            heat: 564
+          },
+          {
+            x: "16:00",
+            y: "Controlador 0004",
+            heat: 932
+          },
+          {
+            x: "16:00",
+            y: "Controlador 0005",
+            heat: 1292
+          },
+          {
+            x: "16:00",
+            y: "Controlador 0006",
+            heat: 1211
+          }
+        ];
+      }
+    </script>
+  
+</html>
